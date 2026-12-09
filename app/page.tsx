@@ -1,5 +1,4 @@
 import StoryBox from "@/components/StoryBox";
-import { SituationLinks } from "@/components/SituationCards";
 import StatsBand from "@/components/StatsBand";
 import TrustSection from "@/components/TrustSection";
 
@@ -33,12 +32,6 @@ export default function Home() {
       </div>
 
       <StatsBand />
-
-      <section aria-labelledby="situations-h" className="block">
-        <h2 id="situations-h">Not sure how to start?</h2>
-        <p className="help">Tap the closest one and we&apos;ll start your sentence for you. We ask for your personal details only at the end.</p>
-        <SituationLinks />
-      </section>
 
       <TrustSection />
     </main>

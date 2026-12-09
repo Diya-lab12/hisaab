@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ADVOCATE } from "@/lib/advocate";
 import { STARTERS } from "@/lib/facts";
+import { ISSUES } from "@/lib/issues";
+import IssueIcon from "./IssueIcon";
 
 export const STORY_KEY = "claimatic-story";
 
@@ -14,16 +16,18 @@ export default function StoryBox() {
   const [story, setStory] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  // Tapping an issue card puts a starter sentence in the box, unless the person has already written something.
-  useEffect(() => {
-    const on = (e: Event) => {
-      const starter = (e as CustomEvent<string>).detail;
-      setStory((cur) => (cur.trim() ? cur : starter));
-      ref.current?.focus();
-    };
-    window.addEventListener("claimatic:prefill", on);
-    return () => window.removeEventListener("claimatic:prefill", on);
-  }, []);
+  // A shortcut fills the box with a starter sentence. It replaces another starter, but never the person's own words.
+  const starters = Object.values(STARTERS) as string[];
+  function start(id: keyof typeof STARTERS) {
+    const next = STARTERS[id];
+    setStory((cur) => (!cur.trim() || starters.includes(cur) ? next : cur));
+    setError(null);
+    const el = ref.current;
+    if (el) {
+      el.focus();
+      requestAnimationFrame(() => el.setSelectionRange(el.value.length, el.value.length));
+    }
+  }
 
   function go(e: React.FormEvent) {
     e.preventDefault();
@@ -57,6 +61,19 @@ export default function StoryBox() {
       <div className="story-actions">
         <button type="submit" className="cta">Check my case</button>
         <Link href="/examples" className="link">or see an example</Link>
+      </div>
+      <div className="starters" role="group" aria-labelledby="starters-h">
+        <p id="starters-h" className="starters-h">Not sure how to begin? Start from a common problem:</p>
+        <ul>
+          {ISSUES.map((i) => (
+            <li key={i.id}>
+              <button type="button" className="starter" onClick={() => start(i.id)}>
+                <IssueIcon id={i.id} size={18} />
+                {i.situation.replace(/\.$/, "")}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
       <ul className="proof" aria-label="Why you can trust the check">
         <li><strong>Verified sections only.</strong> We cite only sections that exist in the Act, checked one by one.</li>

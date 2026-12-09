@@ -24,6 +24,7 @@ export default function SiteHeader() {
             ))}
           </ul>
         </nav>
+        {!path.startsWith("/new") && <Link href="/new" className="header-cta">Start a complaint</Link>}
       </div>
     </header>
   );

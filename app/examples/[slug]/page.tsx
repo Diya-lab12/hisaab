@@ -23,7 +23,7 @@ async function Example({ params }: { params: Promise<{ slug: string }> }) {
 
 export default function ExamplePage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <main className="page narrow-page">
+    <main id="main" tabIndex={-1} className="page narrow-page">
       <p className="crumbs"><Link href="/examples">Example cases</Link></p>
       <Suspense fallback={<p className="status">Loading the example…</p>}>
         <Example params={params} />

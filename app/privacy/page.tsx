@@ -5,7 +5,7 @@ export const metadata = { title: "Privacy" };
 
 export default function Privacy() {
   return (
-    <main className="page narrow-page">
+    <main id="main" tabIndex={-1} className="page narrow-page">
       <h1 className="page-h">Privacy</h1>
       <p className="callout">Draft. This describes what Claimatic does today. It has not yet been reviewed as a formal privacy policy.</p>
 

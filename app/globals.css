@@ -732,7 +732,6 @@ h3, h4 { font-family: var(--font-ui), system-ui, sans-serif; }
 .logo { gap: 10px; }
 @media (max-width: 720px) { .logo .logo-mark { height: 28px; } .logo-word { font-size: 1.3rem; } }
 .site-header { background: var(--page); }
-.eyebrow { margin: 0 0 var(--s1); font-size: .85rem; font-weight: 650; letter-spacing: .02em; color: var(--accent); }
 .accent-rule { display: block; width: 56px; height: 3px; background: var(--accent); border-radius: 2px; margin: 0 0 var(--s2); }
 
 /* ---------------- Home (v2) ---------------- */
@@ -761,13 +760,6 @@ h3, h4 { font-family: var(--font-ui), system-ui, sans-serif; }
 .np-stamp { position: absolute; top: var(--s3); right: var(--s2); transform: rotate(6deg); border: 1.5px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 2px 10px; font-family: var(--font-ui), system-ui, sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: none; background: rgba(255, 255, 255, .9); }
 
 /* Stats band */
-.stats-band { margin-top: var(--s5); padding: var(--s3) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: var(--s2) var(--s5); }
-.sb-item { display: flex; gap: var(--s2); align-items: baseline; }
-.sb-num { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: 1.9rem; font-weight: 600; color: var(--primary); line-height: 1; white-space: nowrap; }
-.sb-label { margin: 0; font-size: .95rem; color: var(--body); max-width: 40ch; }
-.sb-src { grid-column: 1 / -1; margin: 0; font-size: .8rem; color: var(--muted); }
-.sb-src a { color: var(--primary); }
-@media (min-width: 760px) { .stats-band { grid-template-columns: 1fr 1fr; } }
 
 /* Issue cards: 3 columns, 2 on tablet, 1 on phone, equal heights; the last card fills the row */
 .situations { grid-template-columns: 1fr; grid-auto-rows: auto; }
@@ -776,12 +768,6 @@ h3, h4 { font-family: var(--font-ui), system-ui, sans-serif; }
 .situation { min-height: 112px; }
 
 /* Trust section */
-.trust-grid { display: grid; gap: var(--s2); grid-template-columns: 1fr; margin: var(--s2) 0; }
-@media (min-width: 960px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
-.trust-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--s3); }
-.trust-card h3 { margin: 0 0 var(--s1); font-size: 1rem; color: var(--ink); }
-.trust-card p, .trust-card li { font-size: .95rem; }
-.trust-card ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .trust-name { font-family: var(--font-display), Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
 .fee-table { width: 100%; border-collapse: collapse; margin: var(--s1) 0; font-size: .95rem; }
 .fee-table th, .fee-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -977,3 +963,77 @@ button.situation { font: inherit; text-align: left; cursor: pointer; color: inhe
 .ask-form button { min-height: 44px; }
 .ask-fine { margin: 0; padding: 0 14px 10px; font-size: .75rem; color: var(--muted); }
 @media (max-width: 520px) { .ask { right: 12px; bottom: 12px; } .ask-panel { height: calc(100vh - 100px); } }
+
+/* Polish pass (impeccable + accessibility review) */
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: var(--radius); background: var(--primary); color: var(--primary-ink); font-weight: 650; text-decoration: none; }
+.skip-link:focus-visible { top: 12px; }
+main:focus { outline: none; }
+
+/* Issue cards: the fifth card fills the last row on wide screens. The earlier
+   ":last-child:nth-child(odd)" reset was more specific and cancelled the span. */
+@media (min-width: 960px) { .situations > li:last-child:nth-child(5) { grid-column: span 2; } }
+
+/* One moment of motion on the home page (logo and button), not a cascade on every card. */
+.situations > li { animation: none; }
+.situation:hover, .issue:hover, .ex-card:hover { transform: none; }
+
+/* Browser surfaces carry the palette too. */
+::selection { background: var(--primary-soft); color: var(--ink); }
+input, textarea { caret-color: var(--primary); }
+.fee-table td, .rv-row dd { font-variant-numeric: tabular-nums; }
+main a:not([class]) { text-underline-offset: 3px; }
+
+/* On phones the Ask Claimatic button floats over the page end, so leave room under the footer. */
+@media (max-width: 720px) { .site-footer { padding-bottom: 76px; } }
+
+/* Second pass: header action, shortcuts in the story box, the case for a notice, the advocate's signature block */
+
+/* Header: the main action stays in reach on every page. */
+.site-header-in { justify-content: flex-start; }
+.site-header nav { margin-left: auto; }
+.header-cta { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--radius); background: var(--primary); color: var(--primary-ink); font-weight: 600; font-size: .92rem; text-decoration: none; white-space: nowrap; transition: background .15s ease; }
+.header-cta:hover { background: var(--primary-hover); }
+@media (max-width: 720px) {
+  .site-header nav { order: 3; width: 100%; margin-left: 0; }
+  .header-cta { margin-left: auto; min-height: 44px; }
+}
+
+/* Shortcuts sit with the box they fill. */
+.starters { margin-top: var(--s3); }
+.starters-h { margin: 0 0 10px; font-size: .92rem; font-weight: 550; color: var(--body); }
+.starters ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.starter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 550 .9rem var(--font-ui), system-ui, sans-serif; text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.starter svg { flex: none; color: var(--secondary); }
+.starter:hover { border-color: var(--primary); background: var(--primary-soft); }
+.starter:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* Why start with a notice: a short passage, figures set in the display serif. */
+.why { margin-top: var(--s6); padding: var(--s5) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: var(--s2) var(--s6); }
+@media (min-width: 900px) { .why { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
+.why h2 { margin: 0; max-width: 14ch; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.why-body p { margin: 0 0 var(--s2); max-width: 62ch; }
+.why-lead { font-size: 1.15rem; line-height: 1.6; color: var(--ink); }
+.why-lead strong { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 1.15em; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.why-body .why-src { margin: 0; font-size: .8rem; color: var(--muted); }
+.why-src a { color: var(--primary); }
+
+/* Trust: the advocate as she appears on a notice, beside the fees; the checks as a numbered sequence below. */
+.trust-top { display: grid; gap: var(--s3); margin: var(--s3) 0 var(--s5); }
+@media (min-width: 900px) { .trust-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.sig-card, .fees { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(20px, 3vw, 32px); }
+.trust-top h3, .checks h3 { margin: 0 0 var(--s1); font-size: 1.1rem; color: var(--ink); }
+.sig-card { align-self: start; }
+.sig-lede { margin: 0 0 var(--s5); color: var(--body); }
+.sig-block { max-width: 340px; padding-top: 10px; border-top: 1px solid var(--ink); margin-bottom: var(--s3); }
+.sig-name { margin: 0; font-family: var(--font-paper), Georgia, serif; font-size: 1.6rem; line-height: 1.25; color: var(--ink); }
+.sig-meta { margin: 4px 0 0; font-family: var(--font-paper), Georgia, serif; font-size: 1rem; line-height: 1.55; color: var(--body); }
+.sig-note { margin: 0; color: var(--body); max-width: 52ch; }
+.fees p { margin: 0 0 var(--s1); }
+.checks { margin-bottom: var(--s2); }
+.checks-list { list-style: none; margin: var(--s2) 0; padding: 0; counter-reset: step; display: grid; gap: var(--s3) var(--s5); }
+@media (min-width: 900px) { .checks-list { grid-template-columns: 1fr 1fr; } }
+.checks-list li { counter-increment: step; position: relative; padding-left: 42px; max-width: 60ch; color: var(--body); }
+.checks-list li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font: 650 .85rem/28px var(--font-ui), system-ui, sans-serif; text-align: center; }
+.checks .fine { max-width: 80ch; }

@@ -1,5 +1,4 @@
 import StoryBox from "@/components/StoryBox";
-import { SituationLinks } from "@/components/SituationCards";
 import StatsBand from "@/components/StatsBand";
 import TrustSection from "@/components/TrustSection";
 
@@ -12,10 +11,9 @@ const STEPS = [
 
 export default function Home() {
   return (
-    <main className="page home">
+    <main id="main" tabIndex={-1} className="page home">
       <div className="hero">
         <section className="intro">
-          <p className="eyebrow">Consumer Protection Act, 2019</p>
           <h1>Consumer complaint? Get a legal notice <span className="nowrap">signed by an advocate.</span></h1>
           <p className="sub">Tell us what the company did wrong. We check it against the Consumer Protection Act, 2019 and prepare your notice. An advocate reviews every line, signs it and sends it for you.</p>
           <StoryBox />
@@ -34,12 +32,6 @@ export default function Home() {
       </div>
 
       <StatsBand />
-
-      <section aria-labelledby="situations-h" className="block">
-        <h2 id="situations-h">Not sure how to start?</h2>
-        <p className="help">Tap the closest one and we&apos;ll start your sentence for you. We ask for your personal details only at the end.</p>
-        <SituationLinks />
-      </section>
 
       <TrustSection />
     </main>

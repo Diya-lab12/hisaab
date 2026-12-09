@@ -7,7 +7,7 @@ export const metadata = { title: "How it works and who reviews it" };
 
 export default function HowItWorks() {
   return (
-    <main className="page narrow-page">
+    <main id="main" tabIndex={-1} className="page narrow-page">
       <h1 className="page-h">How Claimatic works, and who reviews it</h1>
       <p className="lede">
         Claimatic helps you use the Consumer Protection Act, 2019. It checks your complaint, drafts a legal notice, and sends it to an advocate who reviews and signs it. Here is exactly what happens, and what doesn&apos;t.

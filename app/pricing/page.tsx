@@ -5,7 +5,7 @@ export const metadata = { title: "Pricing" };
 
 export default function Pricing() {
   return (
-    <main className="page narrow-page">
+    <main id="main" tabIndex={-1} className="page narrow-page">
       <h1 className="page-h">Pricing</h1>
       <p className="lede">Checking your case, the draft notice and sending it to the advocate are free. You pay only if the advocate can take your case and you want the notice signed and sent to the company.</p>
 

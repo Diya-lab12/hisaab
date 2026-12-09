@@ -5,7 +5,7 @@ export const metadata = { title: "Terms" };
 
 export default function Terms() {
   return (
-    <main className="page narrow-page">
+    <main id="main" tabIndex={-1} className="page narrow-page">
       <h1 className="page-h">Terms</h1>
       <p className="callout">Draft. These terms describe how Claimatic works today. They have not yet been reviewed as formal terms of service.</p>
 

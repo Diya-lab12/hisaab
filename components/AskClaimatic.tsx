@@ -12,8 +12,17 @@ export default function AskClaimatic() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const fab = useRef<HTMLButtonElement>(null);
 
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [turns, busy, open]);
+  // Opening the panel moves focus into it, so keyboard and screen-reader users land where they can type.
+  useEffect(() => { if (open) input.current?.focus(); }, [open]);
+
+  function close() {
+    setOpen(false);
+    fab.current?.focus();
+  }
 
   async function ask(q: string) {
     const question = q.trim();
@@ -37,10 +46,10 @@ export default function AskClaimatic() {
   return (
     <div className="ask">
       {open && (
-        <section className="ask-panel" aria-label="Ask Claimatic">
+        <section id="ask-panel" className="ask-panel" aria-label="Ask Claimatic" onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
           <header className="ask-head">
             <strong>Ask Claimatic</strong>
-            <button type="button" className="ask-x" aria-label="Close" onClick={() => setOpen(false)}>×</button>
+            <button type="button" className="ask-x" aria-label="Close Ask Claimatic" onClick={close}>×</button>
           </header>
           <div className="ask-body" role="log" aria-live="polite">
             {turns.length === 0 && (
@@ -60,13 +69,13 @@ export default function AskClaimatic() {
             <div ref={end} />
           </div>
           <form className="ask-form" onSubmit={(e) => { e.preventDefault(); void ask(text); }}>
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type your question" maxLength={1500} aria-label="Your question" />
+            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type your question" maxLength={1500} aria-label="Your question" />
             <button type="submit" className="primary" disabled={busy || !text.trim()}>Send</button>
           </form>
           <p className="ask-fine">General information, not legal advice. Please don&apos;t type your name, address or phone number.</p>
         </section>
       )}
-      <button type="button" className="ask-fab" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Ask Claimatic"}</button>
+      <button ref={fab} type="button" className="ask-fab" aria-expanded={open} aria-controls="ask-panel" onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Ask Claimatic"}</button>
     </div>
   );
 }

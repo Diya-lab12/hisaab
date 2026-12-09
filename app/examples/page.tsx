@@ -6,7 +6,7 @@ export const metadata = { title: "Example cases" };
 
 export default function Examples() {
   return (
-    <main className="page narrow-page">
+    <main id="main" tabIndex={-1} className="page narrow-page">
       <h1 className="page-h">Example cases</h1>
       <p className="lede">
         See what a finished case looks like before you start. These are <strong>illustrative examples</strong>: fictional walkthroughs, not real customers and not results Claimatic achieved.

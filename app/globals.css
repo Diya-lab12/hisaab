@@ -732,7 +732,6 @@ h3, h4 { font-family: var(--font-ui), system-ui, sans-serif; }
 .logo { gap: 10px; }
 @media (max-width: 720px) { .logo .logo-mark { height: 28px; } .logo-word { font-size: 1.3rem; } }
 .site-header { background: var(--page); }
-.eyebrow { margin: 0 0 var(--s1); font-size: .85rem; font-weight: 650; letter-spacing: .02em; color: var(--accent); }
 .accent-rule { display: block; width: 56px; height: 3px; background: var(--accent); border-radius: 2px; margin: 0 0 var(--s2); }
 
 /* ---------------- Home (v2) ---------------- */
@@ -977,3 +976,27 @@ button.situation { font: inherit; text-align: left; cursor: pointer; color: inhe
 .ask-form button { min-height: 44px; }
 .ask-fine { margin: 0; padding: 0 14px 10px; font-size: .75rem; color: var(--muted); }
 @media (max-width: 520px) { .ask { right: 12px; bottom: 12px; } .ask-panel { height: calc(100vh - 100px); } }
+
+/* Polish pass (impeccable + accessibility review) */
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: var(--radius); background: var(--primary); color: var(--primary-ink); font-weight: 650; text-decoration: none; }
+.skip-link:focus-visible { top: 12px; }
+main:focus { outline: none; }
+
+/* Issue cards: the fifth card fills the last row on wide screens. The earlier
+   ":last-child:nth-child(odd)" reset was more specific and cancelled the span. */
+@media (min-width: 960px) { .situations > li:last-child:nth-child(5) { grid-column: span 2; } }
+
+/* One moment of motion on the home page (logo and button), not a cascade on every card. */
+.situations > li { animation: none; }
+.situation:hover, .issue:hover, .ex-card:hover { transform: none; }
+
+/* Browser surfaces carry the palette too. */
+::selection { background: var(--primary-soft); color: var(--ink); }
+input, textarea { caret-color: var(--primary); }
+.fee-table td, .sb-num, .rv-row dd { font-variant-numeric: tabular-nums; }
+main a:not([class]) { text-underline-offset: 3px; }
+
+/* On phones the Ask Claimatic button floats over the page end, so leave room under the footer. */
+@media (max-width: 720px) { .site-footer { padding-bottom: 76px; } }

@@ -30,7 +30,7 @@ function Loader() {
 
 export default function NewComplaint() {
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Suspense fallback={<p className="status">Loading…</p>}>
         <Loader />
       </Suspense>

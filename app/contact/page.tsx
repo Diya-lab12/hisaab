@@ -5,7 +5,7 @@ export const metadata = { title: "Contact" };
 
 export default function Contact() {
   return (
-    <main className="page narrow-page">
+    <main id="main" tabIndex={-1} className="page narrow-page">
       <h1 className="page-h">Contact</h1>
       <p className="lede">Questions about a case, a payment or your data? Email us and we&apos;ll reply as soon as we can.</p>
       <section className="ws-card" aria-labelledby="cf-h">

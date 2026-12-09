@@ -12,7 +12,7 @@ export default function StatsBand() {
       </div>
       <p className="sb-src">
         Sources: Ministry of Consumer Affairs reply in Parliament (2025), rounded; India Justice Report, Consumer Justice Report 2026, as reported by{" "}
-        <a href="https://www.theweek.in/news/india/2026/03/18/vacancies-backlog-choke-consumer-courts-1-in-3-cases-pending-over-three-years-ijr-report.amp.html" target="_blank" rel="noreferrer">The Week</a>.
+        <a href="https://www.theweek.in/news/india/2026/03/18/vacancies-backlog-choke-consumer-courts-1-in-3-cases-pending-over-three-years-ijr-report.amp.html" target="_blank" rel="noreferrer">The Week<span className="sr-only"> (opens in a new tab)</span></a>.
       </p>
     </section>
   );

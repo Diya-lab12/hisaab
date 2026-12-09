@@ -31,7 +31,7 @@ function Loader() {
 
 export default function CasePage() {
   return (
-    <main className="page case-page">
+    <main id="main" tabIndex={-1} className="page case-page">
       <Suspense fallback={<p className="status">Loading your case…</p>}>
         <Loader />
       </Suspense>

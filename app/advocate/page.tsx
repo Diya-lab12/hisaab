@@ -4,7 +4,7 @@ export const metadata = { title: "Advocate approvals", robots: { index: false, f
 
 export default function AdvocatePage() {
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <AdvocateDashboard />
     </main>
   );

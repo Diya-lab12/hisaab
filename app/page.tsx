@@ -12,10 +12,9 @@ const STEPS = [
 
 export default function Home() {
   return (
-    <main className="page home">
+    <main id="main" tabIndex={-1} className="page home">
       <div className="hero">
         <section className="intro">
-          <p className="eyebrow">Consumer Protection Act, 2019</p>
           <h1>Consumer complaint? Get a legal notice <span className="nowrap">signed by an advocate.</span></h1>
           <p className="sub">Tell us what the company did wrong. We check it against the Consumer Protection Act, 2019 and prepare your notice. An advocate reviews every line, signs it and sends it for you.</p>
           <StoryBox />

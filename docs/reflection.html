@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>Reflection</title>
+<style>body{font:16px/1.6 Georgia,serif;max-width:640px;margin:56px auto;color:#101c2b}h1{font:700 22px Arial;margin-bottom:4px}p.s{color:#465568;font:14px Arial;margin-top:0}</style>
+<h1>Reflection: what broke and how I fixed it</h1><p class="s">Claimatic, Assignment 1 (Basic track), 23 November 2026</p>
+<p>The first thing that broke was email: the app said sending "isn't switched on yet" because my Gmail app-password settings were only on my laptop and not in Vercel's environment variables, so I added them for Production and redeployed. Then my first Supabase SQL run failed with a syntax error because I had pasted the page address instead of the script, so I cleared the editor, pasted the real SQL, and it created the table. I also turned on Row-Level Security with an insert-only policy, so the contact form can add messages but the public key cannot read anyone's.</p>
